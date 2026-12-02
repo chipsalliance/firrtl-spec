@@ -20,8 +20,9 @@ revisionHistory:
       - Add `integer_and`, `integer_or`, and `integer_not` integer property
         operations.
       - Add the `list_contains` property operation for list membership queries.
-      - Extend `prop_eq` to compare object identity with freely intermixed
-        `Inst<ClassName>` and `AnyRef` operands.
+      - Extend `prop_eq` to compare object identity with intermixed
+        `Inst<ClassName>` and `AnyRef` operands, requiring the same class
+        parameter when both operands have `Inst<ClassName>` types.
       - Add the `list_length` property operation for list length queries.
       - Add the `Option` property type and the `option_get_or_else` property
         operation.

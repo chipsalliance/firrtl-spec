@@ -4655,8 +4655,9 @@ The operand types t1 and t2 must each be one of the following property types:
 - or `AnyRef`{.firrtl}, in which case equality is object identity equality.
 
 Both operands must have the same type, *with one exception*.
-If one operand is an `Inst`{.firrtl} or `AnyRef`{.firrtl} then the other operand may be either an `Inst`{.firrtl} or `AnyRef`{.firrtl}.
-The class parameter for an `Inst`{.firrtl} type may be different for each operand.
+An operand of type `Inst<ClassName>`{.firrtl} may be compared with an operand of type `AnyRef`{.firrtl}, in either order.
+In this case, the `Inst<ClassName>`{.firrtl} operand is implicitly converted to `AnyRef`{.firrtl}, preserving object identity.
+If both operands have `Inst<ClassName>`{.firrtl} types, their class parameters must be the same.
 
 Object identity equality evaluates to true if the two operands refer to the same object.
 Property assignment of object references and conversions to `AnyRef`{.firrtl} preserve object identity.

@@ -26,6 +26,7 @@ revisionHistory:
       - Add the `list_length` property operation for list length queries.
       - Add the `Option` property type and the `option_get_or_else` property
         operation.
+      - Add constructor arguments to `object` statements.
     abi:
       - Provide correct section name linkage from the ABI to the specification
         so that readers can understand the algorithm for the Port Lowering ABI

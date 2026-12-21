@@ -649,8 +649,11 @@ circuit Example:
     ;; snippetend
 ```
 
+Constructor arguments may optionally be passed as `object <name> of <ClassName>(<arguments>)`, in the declaration order of the class's input ports.
+
 The type of an object is `Inst<ClassName>`, which is a property type.
 Objects can be accessed through their ports using subfield notation (e.g., `obj.a`, `obj.b`).
+When constructor arguments are provided, input ports are initialized at construction rather than assigned with `propassign`.
 
 Objects can be created in modules or within classes.
 The following example shows a class that creates an object and accesses its ports:
@@ -5002,7 +5005,9 @@ circuit_component =
 circuit_component_node = "node" , id , "=" , expr , [ info ] ;
 circuit_component_wire = "wire" , id , ":" , type , [ info ] ;
 circuit_component_inst = "inst" , id , "of" , id , [ info ] ;
-circuit_component_object = "object" , id , "of" , id , [ info ] ;
+circuit_component_object =
+    "object" , id , "of" , id , [ constructor_arguments ] , [ info ] ;
+constructor_arguments = "(" , [ property_expr , { "," , property_expr } ] , ")" ;
 
 circuit_component_reg =
     "reg" , id , ":" , type , "," , expr , [ info ]
